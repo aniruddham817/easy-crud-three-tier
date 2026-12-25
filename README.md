@@ -8,6 +8,12 @@ A three-tier CRUD application — frontend, Node.js API, and MySQL — container
 
 ---
 
+## Screenshots
+
+![Easy CRUD running locally — frontend connected to the Node.js API with items loaded](docs/screenshots/crud-app.png)
+
+*Easy CRUD running locally — frontend connected to the Node.js API with items loaded.*
+
 ## Architecture
 
 ```mermaid
