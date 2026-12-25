@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy CRUD — Three-Tier App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Easy CRUD</h1>
+      <p class="subtitle">Three-tier demo: static frontend &rarr; Node.js API &rarr; MySQL</p>
+      <p id="status" class="status">Checking API&hellip;</p>
+    </header>
+
+    <form id="item-form" class="card">
+      <h2 id="form-title">Add an item</h2>
+      <label>
+        Name
+        <input id="name" type="text" maxlength="255" required placeholder="e.g. Deploy on Ubuntu" />
+      </label>
+      <label>
+        Description
+        <textarea id="description" rows="3" placeholder="Optional details"></textarea>
+      </label>
+      <div class="actions">
+        <button type="submit" id="submit-btn">Create</button>
+        <button type="button" id="cancel-btn" class="secondary" hidden>Cancel edit</button>
+      </div>
+      <p id="form-error" class="error" role="alert"></p>
+    </form>
+
+    <section class="card">
+      <h2>Items</h2>
+      <ul id="items" class="items"></ul>
+      <p id="empty" class="empty" hidden>No items yet. Create the first one above.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+    container_name: easy-crud-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - app-net
+
+  backend:
+    build:
+      context: ./backend
+    container_name: easy-crud-backend
+    restart: unless-stopped
+    environment:
+      PORT: "3000"
+      DB_HOST: ${DB_HOST:-db}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME:-easy_crud}
+      DB_USER: ${DB_USER:-easy_crud_user}
+      DB_PASSWORD: ${DB_PASSWORD:-change-me-app-password}
+    ports:
+      - "${BACKEND_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - app-net
+      - db-net
+
+  db:
+    image: mysql:8.0
+    container_name: easy-crud-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change-me-root-password}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-easy_crud}
+      MYSQL_USER: ${MYSQL_USER:-easy_crud_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me-app-password}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    # No published port: MySQL is reachable only from the backend on db-net.
+    networks:
+      - db-net
+
+networks:
+  # Frontend <-> backend only.
+  app-net:
+    driver: bridge
+  # Backend <-> database only. The frontend cannot reach MySQL.
+  db-net:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    name: easy-crud-mysql-data

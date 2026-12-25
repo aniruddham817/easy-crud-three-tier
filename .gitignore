@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+
+# Environment — never commit real secrets
+.env
+.env.*
+!.env.example
+
+# Logs & runtime
+*.log
+logs/
+tmp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Docker local overrides
+docker-compose.override.yml

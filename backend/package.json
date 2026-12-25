@@ -1,0 +1,1 @@
+{"dependencies":{"mysql2":"^3.11.0"},"description":"Plain Node.js HTTP CRUD API with env-based MySQL configuration and an in-memory fallback","engines":{"node":">=18"},"main":"server.js","name":"easy-crud-backend","private":true,"scripts":{"check":"node --check server.js && node --check db.js","start":"node server.js"},"version":"1.0.0"}
