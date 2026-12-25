@@ -10,9 +10,21 @@ A three-tier CRUD application — frontend, Node.js API, and MySQL — container
 
 ## Screenshots
 
-![Easy CRUD running locally — frontend connected to the Node.js API with items loaded](docs/screenshots/crud-app.png)
+![Easy CRUD running locally: frontend connected to the Node.js API](docs/screenshots/crud-app.png)
 
-*Easy CRUD running locally — frontend connected to the Node.js API with items loaded.*
+*Easy CRUD running locally: frontend connected to the Node.js API.*
+
+![Items added through the API shown in the frontend list](docs/screenshots/crud-added-items.png)
+
+*Items added through the API shown in the frontend list.*
+
+![Live backend health and items responses after creating items](docs/screenshots/api-status.png)
+
+*Live backend health and items responses after creating items.*
+
+![Three-tier Docker architecture with isolated networks and persistent volume](docs/screenshots/architecture.png)
+
+*Three-tier Docker architecture with isolated networks and persistent volume.*
 
 ## Architecture
 
