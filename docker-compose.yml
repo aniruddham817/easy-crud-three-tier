@@ -23,7 +23,7 @@ services:
       DB_PORT: ${DB_PORT:-3306}
       DB_NAME: ${DB_NAME:-easy_crud}
       DB_USER: ${DB_USER:-easy_crud_user}
-      DB_PASSWORD: ${DB_PASSWORD:-change-me-app-password}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env - copy .env.example to .env first}
     ports:
       - "${BACKEND_PORT:-3000}:3000"
     depends_on:
@@ -44,10 +44,10 @@ services:
     container_name: easy-crud-db
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change-me-root-password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env - copy .env.example to .env first}
       MYSQL_DATABASE: ${MYSQL_DATABASE:-easy_crud}
       MYSQL_USER: ${MYSQL_USER:-easy_crud_user}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me-app-password}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env - copy .env.example to .env first}
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
